@@ -40,6 +40,10 @@ create table if not exists contacts (
   lead_score int not null default 0,
   tags text default '[]',
   address text,
+  website text,
+  city text,
+  county text,
+  source_data jsonb default '{}'::jsonb,
   company_id uuid references companies(id) on delete set null,
   owner_id uuid references users(id) on delete set null,
   created_at timestamptz default now(),
@@ -161,3 +165,4 @@ create index if not exists idx_activities_created_at on activities(created_at de
 
 create index if not exists idx_notes_contact_id on notes(contact_id);
 create index if not exists idx_notes_deal_id on notes(deal_id);
+create index if not exists idx_contacts_county on contacts(county);

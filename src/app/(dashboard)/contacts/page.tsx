@@ -1,7 +1,8 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Search, LayoutGrid, List, Filter } from "lucide-react";
+import { Plus, Search, LayoutGrid, List, Filter, Upload } from "lucide-react";
+import { ImportContactsModal } from "@/components/contacts/ImportContactsModal";
 import toast from "react-hot-toast";
 import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
@@ -42,6 +43,7 @@ export default function ContactsPage() {
   const [status, setStatus] = useState("");
   const [viewMode, setViewMode] = useState<"list" | "grid">("list");
   const [showForm, setShowForm] = useState(false);
+  const [showImport, setShowImport] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "", lastName: "", email: "", phone: "", title: "", company: "", status: "lead",
   });
@@ -102,9 +104,14 @@ export default function ContactsPage() {
           <h2 className="text-base font-semibold text-slate-900">All Contacts</h2>
           <p className="text-xs text-slate-500 mt-0.5">{total} total contacts</p>
         </div>
-        <Button onClick={() => setShowForm(true)} icon={<Plus className="h-4 w-4" />}>
-          Add Contact
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={() => setShowImport(true)} icon={<Upload className="h-4 w-4" />}>
+            Import CSV
+          </Button>
+          <Button onClick={() => setShowForm(true)} icon={<Plus className="h-4 w-4" />}>
+            Add Contact
+          </Button>
+        </div>
       </div>
 
       {/* Filters */}
@@ -255,6 +262,12 @@ export default function ContactsPage() {
       )}
 
       {/* Create Modal */}
+      <ImportContactsModal
+        isOpen={showImport}
+        onClose={() => setShowImport(false)}
+        onImported={fetchContacts}
+      />
+
       <Modal isOpen={showForm} onClose={() => setShowForm(false)} title="Add New Contact" size="md">
         <form onSubmit={handleCreate} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
